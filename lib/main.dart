@@ -1,0 +1,51 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+part 'app/theme/app_colors.dart';
+part 'app/theme/app_theme.dart';
+part 'app/theme/light_theme.dart';
+part 'app/theme/dark_theme.dart';
+part 'app/bindings/initial_binding.dart';
+part 'app/routes/app_routes.dart';
+part 'app/routes/app_pages.dart';
+part 'data/models/food_model.dart';
+part 'data/models/restaurant_model.dart';
+part 'data/models/category_model.dart';
+part 'data/providers/food_provider.dart';
+part 'data/repositories/food_repository.dart';
+part 'controllers/auth_controller.dart';
+part 'controllers/home_controller.dart';
+part 'controllers/search_controller.dart';
+part 'controllers/cart_controller.dart';
+part 'controllers/navigation_controller.dart';
+part 'controllers/profile_controller.dart';
+part 'controllers/theme_controller.dart';
+part 'services/storage_service.dart';
+part 'widgets/custom_button.dart';
+part 'widgets/custom_text_field.dart';
+part 'widgets/food_card.dart';
+part 'widgets/restaurant_card.dart';
+part 'widgets/category_item.dart';
+part 'widgets/bottom_nav_bar.dart';
+part 'screens/splash/splash_screen.dart';
+part 'screens/auth/login_screen.dart';
+part 'screens/auth/register_screen.dart';
+part 'screens/home/home_screen.dart';
+part 'screens/search/search_screen.dart';
+part 'screens/restaurant/restaurant_screen.dart';
+part 'screens/product/product_screen.dart';
+part 'screens/product/product_detail_screen.dart';
+part 'screens/cart/cart_screen.dart';
+part 'screens/orders/orders_screen.dart';
+part 'screens/profile/profile_screen.dart';
+part 'screens/settings/settings_screen.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  InitialBinding.install(prefs);
+  runApp(const FoodpandaApp());
+}
